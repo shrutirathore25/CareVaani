@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { font-size: 18px; scroll-behavior: smooth; }
+body { @apply bg-cream font-body text-plum antialiased; }
+button { @apply focus:outline-none focus-visible:ring-4 focus-visible:ring-coral/60; }
+input { @apply focus:outline-none focus-visible:ring-4 focus-visible:ring-coral/60; }
+::selection { background: #F6C94C; color: #4A2C4F; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-bold transition duration-150 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-40 disabled:hover:translate-y-0; }
+  .btn-plum { @apply btn bg-plum text-cream hover:bg-plum-600; }
+  .btn-butter { @apply btn bg-butter text-plum hover:brightness-95; }
+  .btn-ghost { @apply btn bg-white text-plum ring-2 ring-plum/30 hover:bg-peach/50; }
+  .card { @apply rounded-3xl bg-white p-4 ring-2 ring-plum/10 shadow-pop; }
+  .eyebrow { @apply text-xs font-extrabold uppercase tracking-[0.22em] text-plum/70; }
+  .swash { @apply relative inline-block; }
+  .swash > span { @apply relative z-10; }
+  .swash::before { content: ''; @apply absolute -inset-x-2 bottom-1 top-[0.35em] -z-0 rounded-full bg-lavender; }
+  .swash-peach::before { @apply bg-peach top-auto h-[0.45em] rounded-md; }
+}
+
+/* scalloped edge, like the bakery reference */
+.scallop-top {
+  position: absolute; left: 0; right: 0; bottom: 100%; height: 16px;
+  background: radial-gradient(circle at 12px 16px, #4A2C4F 12px, transparent 13px) repeat-x;
+  background-size: 24px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
